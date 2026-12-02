@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /api/invite/
+Allow: /api/media/
+Disallow: /admin
+Disallow: /edit
+Disallow: /api/
+
+Sitemap: https://sagitz26-prog.github.io/sitemap.xml

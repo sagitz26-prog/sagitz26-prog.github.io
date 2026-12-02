@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הזמנה לחתונה</title>
+<meta name="description" content="הזמנה דיגיטלית לחתונה: כל הפרטים, ניווט, אישור הגעה וברכות במקום אחד.">
+<meta property="og:title" content="הוזמנתם לחתונה">
+<meta property="og:description" content="פתחו את המעטפה: כל הפרטים, ניווט ואישור הגעה.">
+<meta name="theme-color" content="#2b0d18">
+<script>try{if(localStorage.getItem("hl-bw")==="1")document.documentElement.classList.add("bw")}catch(e){}</script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@300;400;600;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,500&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=36a6973e1f">
+<style>
+.view.inv{display:block}
+.sample-bar{position:relative;z-index:3;background:#1a070e;color:#f3e2b8;text-align:center;font-size:14px;padding:8px 14px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.sample-bar a{color:#1a070e;background:linear-gradient(100deg,#a8803e,#f3e2b8,#d8b878);padding:5px 14px;border-radius:999px;text-decoration:none;font-weight:700}
+.yt-wrap{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.state{min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px;background:#fbf6ec;color:#2b1d16}
+.state h1{font-size:42px}
+.pv .a11y-btn,.pv .a11y-p{display:none!important}
+.empty-note{text-align:center;color:var(--i-mute);font-size:15px;margin:0}
+</style>
+</head>
+<body data-no-cookie-banner="1">
+<div id="state" class="state"><div><div class="mono" style="color:#b8924a">Z</div><p>פותחים את ההזמנה...</p></div></div>
+
+<div class="view inv" id="v-invite" data-design="champagne" hidden>
+ <canvas id="spark" aria-hidden="true"></canvas>
+ <div class="env-wrap" id="envWrap">
+  <div class="env-in">
+   <div class="k" id="envK">הוזמנתם לחתונה של</div>
+   <div class="dsp" style="font-size:clamp(34px,8vw,48px)" data-k="pair"></div>
+   <button class="env" id="env" aria-label="פתיחת המעטפה">
+    <div class="bodyp"></div>
+    <div class="letter"><span><span class="lm" data-k="mono"></span><span class="lk" data-k="kind"></span><span data-k="pair"></span></span></div>
+    <div class="flap"><svg viewBox="0 0 400 160" preserveAspectRatio="none"><path d="M0 0h400L200 160z" fill="var(--i-card)" stroke="color-mix(in srgb,var(--i-gold) 50%,transparent)"/></svg></div>
+    <div class="seal" data-k="mono"></div>
+   </button>
+   <div class="env-hint"><svg class="ico"><use href="#i-star"/></svg>לחצו על החותם כדי לפתוח</div>
+  </div>
+ </div>
+
+ <!-- the moment after the envelope: a full-screen reveal of the couple -->
+ <div class="intro" id="intro" hidden aria-hidden="true">
+  <div class="in-bg"><img id="inImg" alt=""><svg class="in-motif" id="inMotif" viewBox="0 0 420 300"></svg></div>
+  <div class="in-c">
+   <div class="in-k" id="inK"></div>
+   <div class="in-n"><span class="in-b" data-k="bride1"></span><i>&amp;</i><span class="in-g" data-k="groom1"></span></div>
+   <div class="in-r"></div>
+   <div class="in-d" data-k="dateLong"></div>
+   <div class="in-h" data-k="hebDate"></div>
+   <div class="in-l" id="inL"></div>
+  </div>
+  <button class="in-go" id="inGo" type="button">להזמנה<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+ </div>
+ <canvas class="burst" id="burst" aria-hidden="true"></canvas>
+
+ <div id="sampleBar" class="sample-bar" hidden>זו הזמנה לדוגמה. הזוג והמקום בדויים. <a href="/#packages">רוצים כזאת לחתונה שלכם?</a></div>
+ <div class="itools">
+  <div class="grp" id="dChips" role="group" aria-label="עיצוב" hidden></div>
+  <div class="grp"><button class="chip" id="bwBtn" aria-pressed="false" title="שחור לבן"><svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span>שחור לבן</span></button><button class="chip" id="musicBtn" aria-pressed="false"><svg class="ico" style="width:18px;height:18px"><use href="#i-mute"/></svg><span>מוזיקה</span></button></div>
+  <nav class="inav" id="inav" aria-label="חלקי ההזמנה"></nav>
+ </div>
+
+ <main class="inv-body" id="main-content">
+  <header class="ihero">
+   <div class="bks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="archw"><div class="awin" aria-hidden="true"><span class="aw-m" data-k="mono"></span><span class="aw-r"></span><span class="aw-d" data-k="hebDate"></span></div><figure class="lph" id="lph" hidden><img alt="" id="lphImg"><i class="sweep"></i></figure><svg class="arch" viewBox="0 0 420 300" id="invArch" aria-hidden="true"></svg></div>
+   <div class="mono" data-k="mono"></div>
+   <p class="verse" id="verse"></p>
+   <div class="k" style="margin-top:12px" data-k="kind"></div>
+   <h1><span class="gt" data-k="bride"></span><span class="amp">&amp;</span><span class="gt" data-k="groom"></span></h1>
+   <div class="heb" data-k="hebDate"></div>
+   <div class="when"><span data-k="dateLong"></span> · <span data-k="time"></span></div>
+   <div class="cdown" id="cd" aria-live="off"></div>
+  </header>
+  <svg class="orn" viewBox="0 0 180 20" aria-hidden="true"><path d="M0 10h70M110 10h70" stroke="currentColor" stroke-width=".8"/><path d="M90 2l3 8-3 8-3-8z" fill="currentColor"/><circle cx="78" cy="10" r="2" fill="currentColor"/><circle cx="102" cy="10" r="2" fill="currentColor"/></svg>
+
+  <section class="isec" data-sec="text"><div class="icard framed invtext"><span id="invText"></span>
+   <span class="place" data-k="venue"></span><span class="small" data-k="address"></span><span class="kosher" id="kosher" hidden></span>
+   <div class="parents" id="parents"></div></div></section>
+
+  <section class="isec" data-sec="cal"><h2>שמרו את התאריך</h2>
+   <div class="icard"><div class="calt"><b id="calTitle"></b><span class="small" data-k="hebDate"></span></div><div class="calm" id="calm"></div></div></section>
+
+  <section class="isec" data-sec="story"><h2>הסיפור שלנו</h2>
+   <div class="chaps" id="chaps" tabindex="0" aria-label="פרקי הסיפור"></div>
+   <div class="chnav"><button class="chip" id="cPrev">הקודם</button><span id="cNum"></span><button class="chip" id="cNext">הבא</button></div></section>
+
+  <section class="isec" data-sec="moments"><h2>רגעים</h2>
+   <div class="gal" id="gal" tabindex="0" aria-label="גלריית תמונות"></div>
+   <div class="galnav"><button class="chip" id="gPrev">הקודם</button><button class="chip" id="gNext">הבא</button></div></section>
+
+  <section class="isec" data-sec="official"><h2>ההזמנה הרשמית</h2><div class="official" id="official"></div></section>
+
+  <section class="isec" data-sec="schedule"><h2>מהלך הערב</h2><div class="icard"><ol class="tl" id="tl"></ol></div></section>
+
+  <section class="isec" data-sec="live" id="live"><h2>משדר חי</h2>
+   <div class="icard"><div id="liveBox"></div>
+    <div class="react" id="reactRow"><button class="chip" id="heartBtn"><svg class="ico" style="width:18px;height:18px;fill:currentColor;stroke:none"><use href="#i-heart"/></svg>לב</button><button class="chip" id="liveToggle" aria-pressed="false" hidden><svg class="ico" style="width:18px;height:18px"><use href="#i-live"/></svg><span>הדמיית שידור חי</span></button><a class="chip" id="liveOpen" href="#" target="_blank" rel="noopener" hidden>פתיחה בחלון</a></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <p class="small" id="liveNote" style="margin:10px 0 0"></p></div></section>
+
+  <section class="isec" data-sec="henna"><h2>החינה</h2>
+   <div class="icard where"><div class="dsp" style="color:var(--i-gold);font-size:20px" id="hHeb"></div><h3 id="hWhen"></h3>
+    <p><b id="hVenue"></b> · <span id="hAddr"></span></p><p style="margin-top:10px" id="hText"></p><div class="ibtns" id="hennaBtns"></div><div id="hGift" hidden><p class="small" style="margin:16px 0 8px">מתנה לחינה</p><div class="ibtns" id="hGiftBtns"></div></div></div></section>
+
+  <section class="isec" data-sec="directions"><h2>איך מגיעים</h2>
+   <div class="icard where"><h3 data-k="venue"></h3><p data-k="address"></p><div class="ibtns" id="wedBtns"></div></div></section>
+
+  <section class="isec" data-sec="transport"><h2>הסעות</h2><div class="icard"><ul class="know" id="transport"></ul><p class="small" style="margin:8px 0 0" id="busNote">שומרים מקום בהסעה בטופס אישור ההגעה. המקומות מוגבלים, ומי שנרשם ראשון מקבל.</p></div></section>
+
+  <section class="isec" data-sec="dress"><h2>קוד לבוש</h2><div class="icard"><p style="margin:0" id="dressText"></p><div class="swatches" id="swatches"></div></div></section>
+
+  <section class="isec" data-sec="know"><h2>כדאי לדעת</h2><div class="icard"><ul class="know" id="know"></ul></div></section>
+
+  <section class="isec" id="rsvp" data-sec="rsvp"><h2>אישור הגעה</h2>
+   <div class="icard" id="rsvpBox">
+    <form id="rsvpForm" novalidate>
+     <div class="two">
+      <div class="fld"><label for="rName">שם מלא</label><input class="inp" id="rName" autocomplete="name" required maxlength="80"></div>
+      <div class="fld"><label for="rPhone">טלפון</label><input class="inp" id="rPhone" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" maxlength="20"></div>
+     </div>
+     <div class="fld"><span class="lg">האם תגיעו?</span><div class="seg" id="rCome"><button type="button" data-v="y" aria-pressed="true">בשמחה</button><button type="button" data-v="n" aria-pressed="false">לא נצליח</button></div></div>
+     <div id="rMore">
+      <div class="two">
+       <div class="fld"><span class="lg">כמה תהיו?</span><div class="step"><button type="button" id="rMinus" aria-label="פחות">−</button><output id="rCount">2</output><button type="button" id="rPlus" aria-label="יותר">+</button></div></div>
+       <div class="fld"><label for="rMeal">העדפת מנה</label><select class="inp" id="rMeal"></select><span class="small" id="kosherNote" hidden></span></div>
+      </div>
+      <div id="rHennaL"><label class="chk"><input type="checkbox" id="rHenna" aria-controls="rHCountF"> נגיע גם לחינה</label>
+       <div class="fld hcount" id="rHCountF" hidden><span class="lg">כמה תהיו בחינה?</span><div class="step"><button type="button" id="rHMinus" aria-label="פחות לחינה">−</button><output id="rHCount" aria-live="polite">2</output><button type="button" id="rHPlus" aria-label="יותר לחינה">+</button></div></div></div>
+      <div class="two" id="rBusL">
+       <div class="fld"><label for="rBus">הסעה</label><select class="inp" id="rBus"><option value="">לא צריכים הסעה</option></select></div>
+       <div class="fld" id="rSeatsF" hidden><span class="lg">מקומות בהסעה</span><div class="step"><button type="button" id="rSMinus" aria-label="פחות מקומות">−</button><output id="rSeats">2</output><button type="button" id="rSPlus" aria-label="יותר מקומות">+</button></div></div>
+      </div>
+     </div>
+     <button class="ib" style="width:100%;margin-top:10px" type="submit">שליחת אישור</button>
+     <p class="small" id="rErr" style="margin:10px 0 0" aria-live="polite">מסירת הפרטים אינה חובה. הם מועברים לזוג לניהול האירוע בלבד ונמחקים חודש אחריו. <button type="button" class="lnk" data-legal="privacy">מדיניות פרטיות</button></p>
+    </form>
+   </div></section>
+
+  <section class="isec" data-sec="seat"><h2>מצאו את השולחן</h2>
+   <div class="icard"><div class="fld" style="margin:0"><label for="seatQ">הקלידו את השם שלכם</label><input class="inp" id="seatQ" placeholder="שם פרטי או משפחה" autocomplete="off" maxlength="60"></div>
+    <div class="seatres" id="seatRes" aria-live="polite"></div><p class="small" id="seatNote" style="margin:10px 0 0"></p></div></section>
+
+  <section class="isec" data-sec="songs"><h2>הרחבה מבקשת</h2>
+   <div class="icard"><form id="songForm" class="two" style="align-items:end">
+     <div class="fld" style="margin:0"><label for="songQ">שיר שחייב להתנגן</label><input class="inp" id="songQ" placeholder="שם השיר והאמן" maxlength="80"></div>
+     <button class="ib" type="submit"><svg class="ico"><use href="#i-music"/></svg>שליחה לדיג'יי</button></form>
+    <ul class="songs" id="songs"></ul></div></section>
+
+  <section class="isec" data-sec="wall"><h2>הערב בעיניים שלכם</h2>
+   <div class="icard"><p style="margin:0">צילמתם? העלו לכאן. הזוג מקבל את כל התמונות.</p>
+    <p class="small" style="margin:8px 0 0">מעלים רק תמונות שצילמתם, ורק של מי שמסכים להופיע בהן.</p>
+    <label class="ib" style="margin-top:14px;position:relative"><svg class="ico"><use href="#i-cam"/></svg><span id="wallL">העלאת תמונות</span><input type="file" id="wallIn" accept="image/*" multiple style="position:absolute;opacity:0;inset:0;cursor:pointer"></label>
+    <div class="wall" id="wall"></div></div></section>
+
+  <section class="isec" data-sec="gift"><h2>מתנה</h2>
+   <div class="icard"><p style="margin:0 0 4px">אם בא לכם, הקישורים האלה מובילים לעמוד שהזוג הגדיר.</p><div class="ibtns" id="giftBtns"></div></div></section>
+
+  <section class="isec" data-sec="blessings"><h2>ברכות</h2>
+   <div class="bless" id="bless"></div>
+   <div class="icard">
+    <form id="blessForm">
+     <div class="seg btype" id="bType"><button type="button" data-t="text" aria-pressed="true">בכתב</button><button type="button" data-t="photo" aria-pressed="false">עם תמונה</button><button type="button" data-t="voice" aria-pressed="false">בהקלטה</button></div>
+     <div class="recbox" id="bPhotoBox" hidden><label class="ib alt" style="position:relative"><svg class="ico"><use href="#i-cam"/></svg><span id="bPhotoL">בחירת תמונה</span><input type="file" id="bPhoto" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label><img id="bPhotoPrev" alt="" hidden style="width:100%;border-radius:14px"></div>
+     <div class="recbox" id="bVoiceBox" hidden><button type="button" class="ib" id="recBtn"><span class="recdot"></span><svg class="ico"><use href="#i-sound"/></svg><span id="recL">התחלת הקלטה</span></button><label class="ib alt" id="audFallback" hidden style="position:relative">העלאת קובץ קול<input type="file" id="bAudio" accept="audio/*" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label><audio id="audPrev" controls hidden></audio><span class="small" id="recMsg">עד דקה. אפשר לשמוע לפני ששולחים.</span></div>
+     <div class="fld"><label for="bName">שם</label><input class="inp" id="bName" maxlength="40"></div>
+     <div class="fld"><label for="bText">ברכה</label><textarea class="inp" id="bText" maxlength="500"></textarea><span class="small" id="bCount">0/500</span></div>
+     <button class="ib" style="width:100%" type="submit" id="bSend">שליחת ברכה</button>
+     <p class="small" style="margin:10px 0 0">הברכה, התמונה או ההקלטה גלויות לאורחי האירוע ולזוג. אין להעלות תוכן של אחרים בלי רשותם.</p>
+    </form>
+   </div></section>
+
+  <section class="isec" data-sec="share"><div class="ibtns" style="grid-template-columns:minmax(0,1fr)"><a class="ib alt" id="waShare" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-share"/></svg>שיתוף ההזמנה בוואטסאפ</a></div></section>
+
+  <div class="ifoot">נוצר בהזמנה לחתונה · © <span class="yr">2026</span> הזמנה לחתונה. כל הזכויות שמורות.<br>
+   <button class="lnk" data-legal="privacy">פרטיות</button> · <button class="lnk" data-legal="terms">תנאי שימוש</button> · <button class="lnk" data-legal="a11y">הצהרת נגישות</button><br>
+   <span id="removeLine"></span><br><button class="chip" id="reopen" style="margin-top:12px">לפתוח שוב את המעטפה</button><br><a class="small" id="guestLink" href="/" style="display:inline-block;margin-top:12px">רוצים הזמנה כזאת? הזמנה לחתונה</a></div>
+ </main>
+ <div class="songcard" id="songCard" role="region" aria-label="השיר של הזוג"></div>
+ <div class="fab" id="fab"><a class="ib" href="#rsvp">אישור הגעה</a></div>
+</div>
+<script src="/assets/common.js?v=7f2d18555c"></script>
+<script src="/assets/invite.js?v=73d92ae8c4"></script>
+</body>
+</html>

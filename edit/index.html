@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>לוח הזוג · הזמנה לחתונה</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Pinyon+Script&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=36a6973e1f">
+<style>
+body{background:#f4ede1}
+.st-head{background:var(--wine);color:var(--ivory)}
+.st-head .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+.etabs{position:sticky;top:0;z-index:20;background:rgba(244,237,225,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.etabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none;align-items:center}
+.etabs button{flex:none;min-height:42px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 16px;cursor:pointer;color:var(--ink);font-weight:600;font-size:15px}
+.etabs button[aria-selected=true]{background:var(--wine);color:var(--gold2);border-color:var(--wine)}
+.savest{margin-inline-start:auto;flex:none;font-size:14px;color:var(--mute);white-space:nowrap}
+.savest.err{color:#8a1f2b;font-weight:700}
+.pane{display:none}.pane.on{display:block}
+.egrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+@media(max-width:1020px){.egrid{grid-template-columns:minmax(0,1fr)}.prev-col{display:none}}
+.prev-col{position:sticky;top:76px}
+.prev{width:100%;height:min(80svh,820px);border:0;border-radius:28px;background:#fff;box-shadow:0 30px 60px -30px rgba(43,13,24,.5)}
+.panel{margin-bottom:18px}
+.panel h3{font-size:22px;margin:4px 0 10px}
+.hint{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.sfld textarea{min-height:90px;border-radius:12px;border:1px solid var(--line);padding:10px 12px;background:#fff;color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.sfld select{min-height:46px;border-radius:12px;border:1px solid var(--line);padding:8px 12px;background:#fff;color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+/* expenses */
+.cev{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cev button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.cev button small{font-weight:400;color:var(--mute);font-size:13px}
+.cev button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#f3e2b8}.cev button[aria-selected=true] small{color:#d9c39a}
+.cfil{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cfil button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.cfil button[aria-pressed=true]{background:#2b0d18;color:#f3e2b8;border-color:#2b0d18}
+.vcard.plan{border-style:dashed;background:#fdfbf6}.vcard.skip{opacity:.55}
+.tagp.plan{background:#fff;border:1px dashed #c9a35c;color:#7a5a1c}.tagp.skip{background:#eee;color:#777}
+.ctpl{border:1px dashed #c9a35c;border-radius:18px;padding:22px;text-align:center;background:#fdfaf3}.ctpl p{margin:0 0 14px;color:var(--mute)}
+.cur{position:relative}.cur input{width:100%;padding-inline-end:34px!important;font-variant-numeric:tabular-nums}.cur span{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.cbar{display:flex;height:12px;border-radius:999px;background:#efe6d4;overflow:hidden;margin:14px 0 8px}.cbar i{display:block;height:100%;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.cbar .paid{background:linear-gradient(90deg,#8a6a2c,#c9a35c)}.cbar .due{background:repeating-linear-gradient(-45deg,#d9c39a 0 6px,#e8d8b8 6px 12px)}
+.clegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}.clegend b{color:var(--ink);font-weight:600}.clegend .over{color:#a33a2e}
+.ccat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin-bottom:12px;font-size:15px}.ccat .t{grid-column:1/-1;height:6px;border-radius:99px;background:#f1e8d6;overflow:hidden}.ccat .t i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2c,#c9a35c);border-radius:99px}.ccat b{font-variant-numeric:tabular-nums}
+.vlist{display:grid;gap:12px}
+.vcard{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.vcard .vh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:14px 16px;cursor:pointer;width:100%;background:none;border:0;text-align:start;font:inherit;color:inherit}
+.vcard .vh small{display:block;color:var(--mute);font-size:13px}.vcard .vh b{font-size:17px}
+.vcard .amt{text-align:end;font-variant-numeric:tabular-nums}.vcard .amt b{font-family:Bellefair,serif;font-weight:400;font-size:24px;color:var(--wine)}
+.vcard .vt{height:4px;background:#f1e8d6}.vcard .vt i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2c,#c9a35c);transition:width .6s}
+.vcard .tagp{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle}
+.tagp.done{background:#e6f1e4;color:#2e6b34}.tagp.part{background:#f7ecd5;color:#7a5a1c}.tagp.none{background:#f3eee6;color:#7a6552}
+.vcard .vb{padding:4px 16px 16px;border-top:1px solid var(--line)}
+.vcard .pays{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.vcard .pays li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:15px;padding:8px 10px;background:#faf6ee;border-radius:12px}
+.vcard .pays li b{font-variant-numeric:tabular-nums}.vcard .pays li span{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcard .addpay{display:grid;grid-template-columns:1.1fr 1fr 1.4fr auto;gap:8px;align-items:end}
+.vcard .addpay input{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:6px 10px;font:inherit;font-size:16px;width:100%;background:#fff}
+.vcard .vrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
+.vcard .vrow .sfld{margin:0;flex:1;min-width:140px}
+@media(max-width:640px){.vcard .addpay{grid-template-columns:1fr 1fr}.vcard .addpay .note{grid-column:1/-1}.vcard .addpay button{grid-column:1/-1}}
+@media(max-width:560px){.three{grid-template-columns:minmax(0,1fr)}}
+.li{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fffdf8;margin-bottom:10px}
+.li .bar{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px}
+.li .bar button,.mini-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)}
+.li .bar button:disabled{opacity:.3}
+.add{min-height:44px;border:1px dashed var(--gold3);border-radius:12px;background:transparent;color:var(--wine);font-weight:700;cursor:pointer;width:100%}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ph{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.ph input{width:100%;border:0;border-top:1px solid var(--line);padding:8px;font-size:14px;min-height:38px}
+.ph .row{display:flex;justify-content:space-between;padding:4px}
+.upl{position:relative;display:inline-flex}
+.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.lock{background:#faf5ea;border:1px dashed var(--gold3);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors .c{display:grid;gap:4px;justify-items:center;width:84px}
+.colors input[type=color]{width:52px;height:52px;border:0;background:none;padding:0;cursor:pointer}
+.colors input[type=text]{width:84px;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:14px;text-align:center}
+.login{min-height:70svh;display:grid;place-items:center;text-align:center;padding:24px}
+.login .panel{max-width:460px}
+.wa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.thumbs .t{position:relative;border-radius:12px;overflow:hidden;background:#eee}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.thumbs .t.x img{opacity:.35}
+.thumbs button{position:absolute;bottom:6px;inset-inline:6px;min-height:32px;border:0;border-radius:8px;background:rgba(26,7,14,.8);color:#f3e2b8;cursor:pointer;font-size:13px}
+.vsug{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.vsug button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:6px 14px;cursor:pointer;color:var(--ink);font-family:Bellefair,serif;font-size:17px;line-height:1.3;text-align:start}
+.vsug button[aria-pressed=true]{background:var(--wine);color:var(--gold2);border-color:var(--wine)}
+.vsug button[data-v=""]{font-family:inherit;font-size:14px;color:var(--mute)}
+.buses{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.bus{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fffdf8}
+.bus .bh{display:grid;gap:2px}.bus .bh span{font-size:14px;color:var(--mute)}.bus .bh .bn{color:var(--wine);font-weight:700;font-size:15px}
+.bbar{height:6px;border-radius:6px;background:#efe6d4;margin:8px 0;overflow:hidden}.bbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold))}
+.bus ol{margin:8px 0;padding-inline-start:20px;max-height:220px;overflow:auto;font-size:14px}
+.bus li{display:flex;gap:8px;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--line)}
+.mini-btn.wide{width:100%;height:auto;min-height:38px;font-weight:600}
+.dpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.dc{display:grid;gap:8px}
+.dc .face{position:relative;aspect-ratio:4/5;border-radius:18px;border:1px solid var(--line);background:var(--b);cursor:pointer;padding:10px;display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
+.dc .face:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(43,13,24,.5)}
+.dc.on .face{box-shadow:0 0 0 2px var(--wine),0 16px 30px -18px rgba(43,13,24,.5)}
+.dc .face svg{width:100%;height:100%}
+.dc .tick{position:absolute;top:8px;inset-inline-start:8px;background:var(--wine);color:var(--gold2);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.dc .dm{display:grid;gap:2px;font-size:14px}.dc .dm span{color:var(--mute);font-size:13px}.dc .dm a{color:var(--wine);font-weight:600;font-size:13px}
+.acts2{display:flex;gap:10px;flex-wrap:wrap}
+.btn-line.dark{color:var(--wine);border-color:var(--line)}
+.ist{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap;background:#efe8da;color:#6f5a5f}
+.ist.sent{background:#e9eef7;color:#33476b}.ist.seen{background:#fdf0d5;color:#7a5512}.ist.y{background:#e2f1e7;color:#1f6b43}.ist.n{background:#f6e3e4;color:#8a1f2b}
+.iadd{display:grid;grid-template-columns:2fr 1.4fr .6fr 1fr auto;gap:8px;margin-bottom:12px}
+.iadd input{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:6px 10px}
+@media(max-width:700px){.iadd{grid-template-columns:1fr 1fr}}
+.prevbox{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:14px;background:#fffdf8}
+.prevbox table{font-size:14px}
+.rowacts{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.heropick{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hp-prev{width:120px;aspect-ratio:3/4;border-radius:60px 60px 14px 14px;overflow:hidden;border:1px solid var(--line);background:#f3ece0;display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center;padding:0}
+.hp-prev img{width:100%;height:100%;object-fit:cover}
+.dc .face .mprev{width:100%;height:auto}
+.dc .face{grid-template-rows:1fr auto;align-content:center;gap:6px}
+.mnames{font-family:Bellefair,serif;font-size:15px}
+.setup{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:18px;margin-bottom:18px}
+@media(max-width:860px){.setup{grid-template-columns:minmax(0,1fr)}}
+.setup .panel{margin:0}
+.sg-head{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.sg-ring{--p:0;width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--gold3) calc(var(--p)*1%),#efe6d4 0);position:relative}
+.sg-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fffdf8}
+.sg-ring b{position:relative;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500;color:var(--wine)}
+.sg-head h2{margin:0;font-size:26px}.sg-head p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sg-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sg-steps li{text-align:start;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fffdf8}
+.sg-steps li.done{background:#f6f9f4;border-color:#d9e6d6}
+.sg-steps .sg-ck{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--mute)}
+.sg-steps li.done .sg-ck{background:#1f6b43;border-color:#1f6b43;color:#fff}
+.sg-steps b{display:block;font-size:15px}.sg-steps span{display:block;font-size:13px;color:var(--mute)}
+.sg-steps button{min-height:38px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--wine);font-weight:700;padding:0 14px;cursor:pointer;white-space:nowrap}
+.sg-steps li.sg-next{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.sg-steps li.sg-next button{background:var(--wine);color:var(--gold2);border-color:var(--wine)}
+.phcard{display:grid;justify-items:center;align-content:start;text-align:center;gap:10px}
+.phcard .frame{width:min(220px,70%);aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:1px solid var(--gold);position:relative;background:radial-gradient(70% 60% at 50% 45%,#f6ead0,#efe3c9);display:grid;place-items:center;box-shadow:0 0 0 6px #fffdf8,0 0 0 7px var(--line)}
+.phcard .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.phcard .frame .ph0{font-family:"Pinyon Script",cursive;font-size:48px;color:var(--gold3);direction:ltr}
+.phcard h2{margin:6px 0 0;font-size:24px}.phcard p{margin:0;color:var(--mute);font-size:14px;max-width:300px}
+.highlight{animation:hl 1.6s ease 2}
+@keyframes hl{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 3px var(--gold)}}
+</style>
+</head>
+<body data-no-cookie-banner="1">
+<div id="login" class="login" hidden>
+ <div class="panel"><h1 style="font-size:28px;margin:0 0 12px">לוח הזוג</h1><p>כדי להיכנס, פתחו את הקישור האישי ששלחנו לכם בוואטסאפ. הקישור הוא המפתח שלכם, אל תעבירו אותו לאחרים.</p><p class="note">איבדתם את הקישור? כתבו לנו ונשלח חדש.</p><a class="btn btn-dark" href="/">לאתר הזמנה לחתונה</a></div>
+</div>
+
+<div id="app" hidden>
+ <div class="st-head band" style="padding-block:28px 32px">
+  <div class="wrap">
+   <div><a href="/" class="brand" style="font-size:20px;margin-bottom:8px">הזמנה לחתונה</a><h1 style="font-size:clamp(30px,4vw,46px)">לוח הזוג · <span class="gold-t" id="hPair"></span></h1><p style="margin:6px 0 0;color:rgba(251,246,236,.75)" id="hSub"></p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-line" id="copyMsg"><svg class="ico"><use href="#i-copy"/></svg>הודעה לאורחים</button><a class="btn btn-gold" id="viewInv" target="_blank" rel="noopener">צפייה בהזמנה</a></div>
+  </div>
+ </div>
+ <div class="etabs"><div class="wrap" role="tablist">
+  <button role="tab" data-p="dash" aria-selected="true">אישורים</button>
+  <button role="tab" data-p="inv" aria-selected="false">מוזמנים</button>
+  <button role="tab" data-p="content" aria-selected="false">תוכן</button>
+  <button role="tab" data-p="look" aria-selected="false">עיצוב ושיר</button>
+  <button role="tab" data-p="seat" aria-selected="false">הושבה</button>
+  <button role="tab" data-p="costs" aria-selected="false">הוצאות</button>
+  <button role="tab" data-p="guests" aria-selected="false">ברכות, שירים ותמונות</button>
+  <span class="savest" id="saveSt" aria-live="polite"></span>
+ </div></div>
+
+ <main id="main-content" class="band" style="padding-top:22px">
+  <div class="wrap">
+   <!-- dashboard -->
+   <section class="pane on" data-pane="dash">
+    <div class="setup" id="setup"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="panel" style="margin-top:18px">
+     <div class="bar"><h2 style="margin:0">אישורי הגעה</h2><div class="tabs" id="gTabs"><button data-f="all" aria-pressed="true">הכול</button><button data-f="y" aria-pressed="false">מגיעים</button><button data-f="n" aria-pressed="false">לא מגיעים</button></div></div>
+     <div class="bar"><input class="sinp" id="gSearch" placeholder="חיפוש אורח" style="flex:1;min-width:160px" aria-label="חיפוש אורח"><button class="btn btn-dark" id="copyCsv" style="min-height:44px"><svg class="ico"><use href="#i-table"/></svg>העתקה לאקסל</button><button class="btn btn-line" id="refresh" style="min-height:44px;color:var(--wine);border-color:var(--line)">רענון</button></div>
+     <div class="scroll"><table><thead><tr><th>שם</th><th>טלפון</th><th>סטטוס</th><th>אורחים</th><th>מנה</th><th>חינה</th><th>הסעה</th><th>שולחן</th><th></th></tr></thead><tbody id="gBody"></tbody></table></div>
+     <p class="note" id="rsvpLock" hidden></p>
+    </div>
+    <div class="panel" id="busPanel" hidden><h2 style="margin-top:0">הסעות</h2><p class="hint">מי נוסע באיזו הסעה. אורח שבוחר הסעה מלאה לא יכול להירשם אליה.</p><div class="buses" id="busList"></div></div>
+   </section>
+
+   <!-- invitees and personal links -->
+   <section class="pane" data-pane="inv">
+    <div class="panel" id="invLock" hidden style="margin-top:0"><h2 style="margin-top:0">רשימת מוזמנים וקישורים אישיים</h2><p>מעלים את רשימת המוזמנים, כל אורח מקבל קישור אישי עם השם שלו, ואתם רואים מי פתח, מי אישר ומי עוד לא ענה. בחבילה המורחבת זה כלול, יחד עם בחירת מנות, הסעות וייצוא לאקסל.</p><p class="note">כדי לשדרג, כתבו לנו בוואטסאפ. משלמים רק את ההפרש.</p></div>
+    <div class="kpis" id="ikpis" style="margin-top:0"></div>
+    <div class="panel" id="iEmpty" style="margin-top:18px">
+     <h2 style="margin-top:0">רשימת המוזמנים</h2>
+     <p>מעלים פעם אחת את רשימת המוזמנים, וכל אורח מקבל קישור אישי משלו. כשהוא נכנס, ההזמנה פונה אליו בשמו, ואתם רואים מי פתח, מי אישר ומי עוד לא ענה.</p>
+     <div class="acts2">
+      <label class="btn btn-dark upl"><span id="iUpL">העלאת קובץ אקסל</span><input type="file" id="iFile" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+      <button class="btn btn-line dark" id="iPasteBtn">הדבקה מאקסל</button>
+      <button class="btn btn-line dark" id="iTpl">הורדת קובץ לדוגמה</button>
+     </div>
+     <p class="hint" style="margin-top:12px">עמודות שאנחנו מזהים: שם, טלפון, כמה מוזמנים, צד או קבוצה, שולחן. מספיקים שם וטלפון. אם יש שורת כותרות, הסדר לא משנה.</p>
+     <div id="iPasteBox" hidden><div class="sfld"><label for="iPaste">מעתיקים את העמודות מהאקסל ומדביקים כאן</label><textarea id="iPaste" style="min-height:160px" placeholder="דנה כהן	050-1234567	2	כלה"></textarea></div><button class="btn btn-dark" id="iPasteGo" style="min-height:44px">קליטת הרשימה</button></div>
+     <div id="iPreview"></div>
+    </div>
+    <div class="panel" id="iTable" hidden>
+     <div class="bar"><div class="tabs" id="iTabs"><button data-f="all" aria-pressed="true">הכול</button><button data-f="todo" aria-pressed="false">לא פתחו</button><button data-f="seen" aria-pressed="false">פתחו ולא ענו</button><button data-f="y" aria-pressed="false">מגיעים</button><button data-f="n" aria-pressed="false">לא מגיעים</button></div></div>
+     <div class="bar"><input class="sinp" id="iSearch" placeholder="חיפוש מוזמן" style="flex:1;min-width:160px" aria-label="חיפוש מוזמן"><button class="btn btn-line dark" id="iAddBtn" style="min-height:44px">+ מוזמן</button><button class="btn btn-line dark" id="iExport" style="min-height:44px">העתקת כל הקישורים לאקסל</button><button class="btn btn-line dark" id="iSeatSync" style="min-height:44px" hidden>העברת השולחנות להושבה</button><button class="btn btn-line dark" id="iReplace" style="min-height:44px">העלאת רשימה חדשה</button></div>
+     <form id="iAdd" class="iadd" hidden><input id="iaN" placeholder="שם" maxlength="80" aria-label="שם"><input id="iaP" placeholder="טלפון" inputmode="tel" dir="ltr" aria-label="טלפון"><input id="iaC" type="number" min="0" max="30" placeholder="כמה" aria-label="כמה מוזמנים"><input id="iaG" placeholder="צד" maxlength="30" aria-label="צד או קבוצה"><button class="btn btn-dark" style="min-height:44px">הוספה</button></form>
+     <div class="scroll"><table><thead><tr><th>שם</th><th>טלפון</th><th>מוזמנים</th><th>צד</th><th>מצב</th><th></th></tr></thead><tbody id="iBody"></tbody></table></div>
+    </div>
+   </section>
+
+   <!-- content -->
+   <section class="pane" data-pane="content">
+    <div class="egrid"><div id="contentForm"></div><div class="prev-col"><iframe class="prev" id="prev" title="תצוגה מקדימה של ההזמנה"></iframe></div></div>
+   </section>
+
+   <!-- look -->
+   <section class="pane" data-pane="look">
+    <div class="egrid"><div>
+     <div class="panel"><h2>מסגרת</h2><p class="hint">הקישוט שמקיף את השמות ואת התמונה שלכם בראש ההזמנה. כל מסגרת מתאימה לכל צבע.</p><div class="dpick" id="mPick"></div></div>
+    <div class="panel"><h2>צבעים</h2><p class="hint">בוחרים בלחיצה, וההזמנה שלכם מתעדכנת מיד בתצוגה שליד. אפשר גם לפתוח הזמנה לדוגמה בכל עיצוב.</p><div class="dpick" id="dPick"></div></div>
+     <div class="panel"><h2>שיר הפתיחה</h2>
+      <div class="tabs" id="mMode" style="margin-bottom:12px"><button data-m="hl" aria-pressed="true">מנגינה של הזמנה לחתונה</button><button data-m="link" aria-pressed="false">שיר שאתם בוחרים</button></div>
+      <div class="mpick" id="mHl"></div>
+      <div id="mLink" hidden>
+       <div class="sfld"><label for="mUrl">קישור לשיר ב־YouTube או ב־Spotify</label><input id="mUrl" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." inputmode="url"></div>
+       <div class="sfld"><label for="mTitle">שם השיר והאמן</label><input id="mTitle" maxlength="60"></div>
+       <div class="sfld"><label for="mStart">מאיפה להתחיל את השיר (דקה:שניות)</label><input id="mStart" dir="ltr" inputmode="numeric" placeholder="1:20" maxlength="5" style="max-width:140px"><p class="hint" style="margin-top:6px">הכי מרגש להתחיל מהפזמון. השיר מתחיל ברקע כשמסך התמונה שלכם מסתיים, ומוסתר מאחורי כפתור המוזיקה.</p></div>
+       <p class="mlegal">השיר מתנגן בנגן הרשמי של YouTube או Spotify, ששם בעלי הזכויות כבר נותנים רשות. לכן לא מעלים קבצי שירים מסחריים.</p>
+      </div></div>
+     <div class="panel"><h2>חלקי ההזמנה</h2><p class="hint">מכבים מה שלא צריך, ומזיזים לפי הסדר שלכם.</p><ul class="secl" id="secl"></ul></div>
+    </div><div class="prev-col"><iframe class="prev" id="prev2" title="תצוגה מקדימה של ההזמנה"></iframe></div></div>
+   </section>
+
+   <!-- seating -->
+   <section class="pane" data-pane="seat">
+    <div class="panel" id="seatPanel">
+     <h2>הושבה</h2>
+     <p class="hint">מעלים קובץ אקסל עם עמודות שם ומספר שולחן (והערה, לא חובה), או מעתיקים מהאקסל ומדביקים כאן. כל אורח בשורה.</p>
+     <div class="acts2" style="margin-bottom:12px"><label class="btn btn-dark upl"><span id="seatUpL">העלאת קובץ אקסל</span><input type="file" id="seatFile" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label></div>
+     <div class="sfld"><label for="seatText">רשימת ההושבה</label><textarea id="seatText" style="min-height:260px" dir="rtl" placeholder="הילה כהן	7	ליד רחבת הריקודים"></textarea></div>
+     <div class="sfld"><label for="seatOpen">מתי האורחים יכולים לחפש שולחן</label><select id="seatOpen"><option value="event">רק ביום האירוע</option><option value="always">כבר עכשיו</option><option value="never">כבוי</option></select></div>
+     <button class="btn btn-dark" id="seatSave" style="min-height:46px">שמירת ההושבה</button> <span class="note" id="seatCount"></span>
+    </div>
+    <div class="lock" id="seatLock" hidden>מציאת שולחן לפי שם זמינה בחבילת יוקרה LIVE. רוצים לשדרג? כתבו לנו, ומשלמים רק את ההפרש.</div>
+   </section>
+
+   <!-- guests content -->
+   <section class="pane" data-pane="costs">
+    <div class="cev" id="cEv" role="tablist" aria-label="לאיזה אירוע"></div>
+    <div class="kpis" id="cKpis" style="margin-top:0"></div>
+    <div class="panel" style="margin-top:16px"><div class="bar"><h2 style="margin:0" id="cListH">הספקים</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line dark" id="cTpl" style="min-height:44px">הוספת הרשימה המוכנה</button><button class="btn btn-line dark" id="cExport" style="min-height:44px">העתקה לאקסל</button></div></div>
+     <div class="cfil" id="cFil" role="group" aria-label="סינון"></div><div class="vlist" id="cList"></div></div>
+    <div class="sgrid">
+     <div>
+      <div class="panel"><h2 id="cBudgetH">התקציב שלכם</h2><p class="hint">רק אתם רואים את המסך הזה. האורחים לא רואים ממנו כלום.</p>
+       <div class="sfld"><label for="cBudget" id="cBudgetL">כמה תכננתם להוציא על החתונה</label><div class="cur"><input id="cBudget" inputmode="numeric" placeholder="למשל 180,000"><span>₪</span></div></div>
+       <div class="cbar" id="cBar" aria-hidden="true"><i class="paid"></i><i class="due"></i></div><div class="clegend" id="cLegend"></div>
+      </div>
+      <div class="panel"><h2>לפי קטגוריה</h2><div id="cCats"><p class="hint">יופיע כאן אחרי שתוסיפו ספקים.</p></div></div>
+     </div>
+     <div>
+      <form class="panel" id="cAdd"><h2>ספק חדש</h2>
+       <div class="two"><div class="sfld"><label for="cCat">סוג</label><input id="cCat" list="cCatL" maxlength="40" placeholder="בחרו או כתבו" required><datalist id="cCatL"></datalist></div><div class="sfld"><label for="cName">שם הספק</label><input id="cName" maxlength="60" placeholder="למשל אולמי הגן"></div></div>
+       <div class="two"><div class="sfld"><label for="cTotal">המחיר שסגרתם</label><div class="cur"><input id="cTotal" inputmode="numeric" placeholder="0"><span>₪</span></div></div><div class="sfld"><label for="cPhone">טלפון (לא חובה)</label><input id="cPhone" inputmode="tel" dir="ltr" style="text-align:right" maxlength="20"></div></div>
+       <button class="btn btn-gold" type="submit" style="width:100%">הוספת ספק</button>
+      </form>
+     </div>
+    </div>
+   </section>
+
+   <section class="pane" data-pane="guests">
+    <div class="sgrid" style="margin-top:0">
+     <div class="panel"><h2>ברכות</h2><ul class="mod" id="blessList"></ul></div>
+     <div>
+      <div class="panel"><h2>בקשות לדיג'יי</h2><ul class="songs" id="songList" style="margin:0"></ul></div>
+      <div class="panel"><h2>קיר התמונות</h2><div class="thumbs" id="wallList"></div></div>
+     </div>
+    </div>
+   </section>
+  </div>
+ </main>
+ <footer class="band" style="padding-block:20px;text-align:center;font-size:14px;color:var(--mute)">© <span class="yr">2026</span> הזמנה לחתונה. כל הזכויות שמורות. · <button class="lnk" data-legal="terms">תנאי שימוש</button> · <button class="lnk" data-legal="privacy">מדיניות פרטיות</button> · <button class="lnk" data-legal="a11y">הצהרת נגישות</button></footer>
+</div>
+<script src="/assets/common.js?v=7f2d18555c"></script>
+<script src="/assets/motifs.js?v=4a9e841bc8"></script>
+<script src="/assets/sheet.js?v=4bade1affc"></script>
+<script src="/assets/edit.js?v=768befe2cd"></script>
+<a class="wa-fab sup" id="supBtn" href="https://wa.me/972528933991" data-src="support" target="_blank" rel="noopener" aria-label="תמיכה בוואטסאפ" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 8.3c.3-.4.7-.4.9 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.6 0 .9-.8.9-1.8 1-3 .4a8.6 8.6 0 0 1-4-4c-.6-1.2-.5-2.2.4-3z" fill="currentColor"/></svg><span>תמיכה</span></a>
+</body>
+</html>
