@@ -144,7 +144,7 @@ $('#faqList').innerHTML = FAQ.map(f => `<details><summary>${f[0]}</summary><p>${
 $('#remindForm').onsubmit = async e => { e.preventDefault(); const n = $('#mName').value.trim(), ph = $('#mPhone').value.trim(), d = $('#mDate').value;
   if (!n || ph.replace(/\D/g, '').length < 9 || !d) { toast('חסרים שם, טלפון או תאריך'); return; }
   if (!$('#mOk').checked) { toast('צריך לאשר קבלת תזכורת'); return; }
-  try { window.open('https://wa.me/972528933991?text=' + encodeURIComponent(`היי, אשמח לתזכורת לפני החתונה. שם: ${n}, טלפון: ${ph}, תאריך האירוע: ${d}`), '_blank', 'noopener'); e.target.reset(); track('generate_lead', { lead_type: 'remind' });
+  try { try { await api('/api/remind', { body: { name: n, phone: ph, date: d, consent: true } }); } catch (er) { window.open('https://wa.me/972528933991?text=' + encodeURIComponent(`היי, אשמח לתזכורת לפני החתונה. שם: ${n}, טלפון: ${ph}, תאריך האירוע: ${d}`), '_blank', 'noopener'); } e.target.reset(); track('generate_lead', { lead_type: 'remind' });
     const at = new Date(new Date(d + 'T12:00:00').getTime() - 60 * 864e5); toast('נזכיר לכם ב־' + new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }).format(at));
   } catch (err) { toast('לא נשלח, נסו שוב'); } };
 
@@ -167,7 +167,10 @@ $('#ordForm').onsubmit = async e => { e.preventDefault();
   if (!body.terms) return ($('#oErr').textContent = 'צריך לאשר את תנאי השימוש.');
   $('#oSend').disabled = true; $('#oErr').textContent = '';
   try {
-    const r = { id: 'HL' + Date.now().toString(36).toUpperCase().slice(-6), price: priceOf(body.package), payPhone: '052-893-3991' };
+    let r;
+    try { r = await api('/api/order', { body }); }
+    catch (er) { if (er.status && er.status < 500 && er.status !== 404 && er.status !== 405) throw er; // no backend on this host: local order id, details go by WhatsApp
+      r = { id: 'HL' + Date.now().toString(36).toUpperCase().slice(-6), price: priceOf(body.package), payPhone: '052-893-3991' }; }
     const pay = r.payPhone || ''; track('generate_lead', { lead_type: 'order', value: r.price, item_id: body.package, item_name: NAMES[body.package], transaction_id: r.id, setup, event_id: 'lead_' + r.id });
     const wa = 'https://wa.me/972528933991?text=' + encodeURIComponent(`היי, אני רוצה להזמין. הזמנה ${r.id}\nחבילה: ${NAMES[body.package]} (${r.price} ₪)\nשמות: ${body.bride} ו${body.groom}\nתאריך אירוע: ${body.date || 'לא צוין'}\nשם: ${body.name || '-'}\nטלפון: ${body.phone}\n${body.email ? 'מייל: ' + body.email + '\n' : ''}תשלום: ${method === 'bit' ? 'ביט' : 'פייבוקס'}${setup === 'done' ? '\nבחרנו שתכינו לנו את ההזמנה.' : ''}`);
     $('#ordForm').hidden = true; $('#ordDone').hidden = false;
